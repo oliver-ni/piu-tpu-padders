@@ -1,5 +1,6 @@
-// Test spacer for corner bracket topper — 0.2mm shim
+// Test spacer for corner bracket topper
 // Stack on top of the corner bracket topper to dial in thickness.
+// Thickness is spacer_thickness in params.scad.
 
 include <params.scad>
 

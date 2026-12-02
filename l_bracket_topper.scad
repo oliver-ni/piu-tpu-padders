@@ -2,11 +2,8 @@
 // Caps onto the L bracket with a pocket that grips the metal.
 // The top surface sits between the bracket and the acrylic panel.
 //
-// Print with TPU filament for foam-like compressibility.
-// Print UPSIDE DOWN (top/flat face on the bed) for best surface.
-// You need one of these per L bracket (4 per panel, 20 per pad).
-//
-// Based on 4199's PIU Pad Setup and Maintenance Guide.
+// Print in TPU, UPSIDE DOWN (flat top face on the bed).
+// One per L bracket: 4 per panel, 20 per pad.
 
 include <params.scad>
 
@@ -25,9 +22,9 @@ include <params.scad>
 //    +--+              +--+
 //    wall              wall
 
-// Top thickness (above the bracket, contacts the acrylic panel)
-// This is what raises the panel. Equivalent to the tape stack.
-top_thickness = 2.6; // mm
+// Top thickness (above the bracket, contacts the acrylic panel).
+// This is what raises the panel. Set panel_lift in params.scad.
+top_thickness = panel_lift; // mm
 
 // Wall thickness on each side of the pocket
 wall_thickness = 1.5; // mm

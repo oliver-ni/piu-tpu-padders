@@ -1,3 +1,4 @@
 *.stl
 *.3mf
 .DS_Store
+out/

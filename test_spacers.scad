@@ -1,5 +1,6 @@
-// Test spacer for L-bracket topper — 0.2mm shim
+// Test spacer for L-bracket topper
 // Stack on top of the L-bracket topper to dial in thickness.
+// Thickness is spacer_thickness in params.scad.
 
 include <params.scad>
 

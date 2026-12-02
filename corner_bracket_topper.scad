@@ -3,11 +3,8 @@
 // by the screw. A raised lip on the outer edges prevents the
 // acrylic panel from sliding around.
 //
-// Print with TPU filament for foam-like compressibility.
-// Print right-side up (lip grows upward from flat base).
-// You need one per corner bracket (typically 4 per panel, 20 per pad).
-//
-// Based on 4199's PIU Pad Setup and Maintenance Guide.
+// Print in TPU, right-side up (lip grows upward from the flat base).
+// One per corner bracket: 4 per panel, 20 per pad.
 
 include <params.scad>
 
@@ -37,13 +34,15 @@ include <params.scad>
 //    +------------------------+
 //    |gap|    arm_width        |
 
-// Thickness of the spacer (sits between bracket and panel)
-thickness = 4; // mm
+// Thickness of the spacer (sits between bracket and panel).
+// Kept below the L-bracket toppers so the corners only catch the
+// panel when it tips; see corner_clearance in params.scad.
+thickness = panel_lift - corner_clearance; // mm
 
 // --- Panel Lip ---
 // Raised edge along the outer side of both arms to prevent
 // the acrylic panel from sliding around.
-lip_height = 6; // mm (panel is 10.2mm tall)
+lip_height = 6; // mm — must stay below panel_thickness
 lip_thickness = 1; // mm
 panel_gap = 3.5; // mm — gap between bracket outer edge and panel edge
 lip_inset = 2; // mm — lip stops this far short of each arm tip
@@ -63,21 +62,18 @@ outer_arm_width = arm_width + panel_gap;
 // MODEL
 // ============================================================
 
+assert(thickness > 0, "corner topper thickness must be positive");
+assert(lip_height < panel_thickness, "lip would stand above the panel");
+
 module corner_bracket_topper() {
     // The base and lip are shifted by panel_gap so the outer edge
     // (where the lip is) extends to meet the panel edge.
     difference() {
-        union() {
-            // Base: flat L-shaped spacer (extended to panel edge)
-            linear_extrude(height = thickness)
-                l_shape_rounded(outer_arm_length_x, outer_arm_length_y,
-                                outer_arm_width, corner_radius);
-
-            // Lip: full height along outer edges only
-            linear_extrude(height = total_height)
-                l_shape_rounded(outer_arm_length_x, outer_arm_length_y,
-                                outer_arm_width, corner_radius);
-        }
+        // Full-height L (extended to panel edge); the inside is carved
+        // out below, leaving the base and the outer lip.
+        linear_extrude(height = total_height)
+            l_shape_rounded(outer_arm_length_x, outer_arm_length_y,
+                            outer_arm_width, corner_radius);
 
         // Carve away inner area above thickness, leaving outer lip
         translate([lip_thickness, lip_thickness, thickness])
