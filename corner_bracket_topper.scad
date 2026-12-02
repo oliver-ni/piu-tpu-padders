@@ -35,9 +35,8 @@ include <params.scad>
 //    |gap|    arm_width        |
 
 // Thickness of the spacer (sits between bracket and panel).
-// Kept below the L-bracket toppers so the corners only catch the
-// panel when it tips; see corner_clearance in params.scad.
-thickness = panel_lift - corner_clearance; // mm
+// Set corner_thickness in params.scad.
+thickness = corner_thickness; // mm
 
 // --- Panel Lip ---
 // Raised edge along the outer side of both arms to prevent

@@ -25,17 +25,16 @@ arm_width = 25.4; // mm
 panel_thickness = 10.2; // mm — acrylic panel
 
 // ============================================================
-// TUNING
+// TUNING (not final: still being tested)
 // ============================================================
 
 // How far the L-bracket toppers raise the panel. A stock LX panel
-// sits ~2.5mm below the frame. Use ~1mm less on the center panel.
-panel_lift = 3.0; // mm
+// sits ~2.5mm below the frame.
+panel_lift = 2.6; // mm
 
-// The corner toppers sit this far below the L-bracket toppers so the
-// panel rests on the sensors, not on the corners. At 0 the corners
-// carry the load and the sensors stop triggering.
-corner_clearance = 1.0; // mm
+// Thickness of the corner topper base. It should end up below
+// panel_lift so the panel rests on the sensors, not on the corners.
+corner_thickness = 4; // mm
 
 // ============================================================
 // SCREW HOLE
