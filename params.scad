@@ -55,9 +55,9 @@ corner_radius = 2; // mm
 // ============================================================
 
 // From community guides, not measured on a pad: strips about the width
-// of a sensor (8mm) and the length of the sensor holder (150mm).
+// of a sensor and the length of the sensor holder (150mm).
 sensor_shim_length = 150; // mm
-sensor_shim_width = 8; // mm
+sensor_shim_width = 12; // mm
 sensor_shim_thickness = 0.4; // mm — 0.2 per printed layer
 
 spacer_thickness = 0.4; // mm — corner test spacer
