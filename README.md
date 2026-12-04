@@ -21,8 +21,8 @@ Raising the panel does not by itself make the sensors sensitive. That is tuned p
 |---|---|---|
 | `l_bracket_topper.scad` | Cap for the metal L bracket and its stock foam. Top is `panel_lift` thick. Print upside down, flat top on the bed. | 4 |
 | `corner_bracket_topper.scad` | Sits on the plastic corner bracket under the screw. Base is `corner_thickness` thick, with a lip that keeps the panel from sliding. Print right-side up. | 4 |
-| `test_spacers.scad` | 0.4mm shim to stack on an L-bracket topper while tuning. | as needed |
-| `test_spacers_corner.scad` | 0.4mm shim for a corner topper. | as needed |
+| `sensor_shim.scad` | 150 x 8mm strip that sits under the sensor in its rubber holder to raise sensitivity. Exported at 0.2, 0.4, 0.6 and 0.8mm. Size is from community guides, not yet measured on a pad; trim to fit. | as needed |
+| `test_spacers_corner.scad` | 0.4mm spacer to stack on a corner topper while tuning. | as needed |
 
 All dimensions are in `params.scad`.
 
@@ -57,7 +57,7 @@ Work on one outer panel, all four screws in, one change at a time:
 
 1. **Height.** Fit L-bracket toppers only. Pick the lift where the panel is flush and no sensor is stuck on.
 2. **Rocking.** Add corner toppers thinner than the chosen lift. If sensitivity drops, the corners are too tall.
-3. **Sensitivity.** Shim each weak sensor with strips of masking tape or cardstock under the sensor in its rubber holder, a layer at a time. A common target: a 10 lb weight resting over the sensor does not trigger it, a light tap on the weight does.
+3. **Sensitivity.** Put a sensor shim under each weak sensor in its rubber holder, starting at 0.4mm; go thinner if the sensor stays lit. A common target: a 10 lb weight resting over the sensor does not trigger it, a light tap on the weight does.
 4. Repeat on the other outer panels, then the center panel with about 1mm less lift.
 
 Recheck after a week or so of play.

@@ -49,7 +49,18 @@ screw_hole_y = 5; // mm — from inner corner of L
 // ============================================================
 
 corner_radius = 2; // mm
-spacer_thickness = 0.4; // mm — test shims (2 layers at 0.2mm)
+
+// ============================================================
+// SENSOR SHIM
+// ============================================================
+
+// From community guides, not measured on a pad: strips about the width
+// of a sensor (8mm) and the length of the sensor holder (150mm).
+sensor_shim_length = 150; // mm
+sensor_shim_width = 8; // mm
+sensor_shim_thickness = 0.4; // mm — 0.2 per printed layer
+
+spacer_thickness = 0.4; // mm — corner test spacer
 
 // ============================================================
 // SHARED MODULES
