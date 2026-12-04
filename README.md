@@ -21,7 +21,7 @@ Raising the panel does not by itself make the sensors sensitive. That is tuned p
 |---|---|---|
 | `l_bracket_topper.scad` | Cap for the metal L bracket and its stock foam. Top is `panel_lift` thick. Print upside down, flat top on the bed. | 4 |
 | `corner_bracket_topper.scad` | Sits on the plastic corner bracket under the screw. Base is `corner_thickness` thick, with a lip that keeps the panel from sliding. Print right-side up. | 4 |
-| `sensor_shim.scad` | 150 x 12mm strip that sits under the sensor in its rubber holder to raise sensitivity. Exported at 0.2, 0.4, 0.6 and 0.8mm. Size is from community guides, not yet measured on a pad; trim to fit. | as needed |
+| `sensor_shim.scad` | 140 x 12mm strip that sits under the sensor in its rubber holder to raise sensitivity. Exported at 0.2, 0.4, 0.6 and 0.8mm. Size is from community guides, not yet measured on a pad; trim to fit. | as needed |
 | `test_spacers_corner.scad` | 0.4mm spacer to stack on a corner topper while tuning. | as needed |
 
 All dimensions are in `params.scad`.
