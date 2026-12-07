@@ -63,6 +63,14 @@ sensor_shim_thickness = 0.4; // mm — 0.2 per printed layer
 spacer_thickness = 0.4; // mm — corner test spacer
 
 // ============================================================
+// WASHER
+// ============================================================
+
+washer_outer_diameter = 16; // mm
+washer_inner_diameter = 11; // mm
+washer_thickness = 0.2; // mm — one printed layer
+
+// ============================================================
 // SHARED MODULES
 // ============================================================
 

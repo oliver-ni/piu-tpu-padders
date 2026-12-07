@@ -12,6 +12,7 @@ all:
 	openscad -q -D corner_thickness=$(CORNER) -o out/corner_bracket_topper_$(CORNER)mm.stl corner_bracket_topper.scad
 	for t in $(SHIMS); do openscad -q -D sensor_shim_thickness=$$t -o out/sensor_shim_$${t}mm.stl sensor_shim.scad; done
 	openscad -q -o out/test_spacer_corner.stl test_spacers_corner.scad
+	openscad -q -o out/washer.stl washer.scad
 
 ladder:
 	mkdir -p out
