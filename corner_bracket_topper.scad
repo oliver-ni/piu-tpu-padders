@@ -80,11 +80,14 @@ module corner_bracket_topper() {
                 l_shape(outer_arm_length_x, outer_arm_length_y,
                         outer_arm_width);
 
-        // Trim lip at arm tips so walls are shorter than base
-        translate([outer_arm_length_x - lip_inset, -0.01, thickness])
-            cube([lip_inset + 0.01, outer_arm_width + 0.02, lip_height + 0.01]);
-        translate([-0.01, outer_arm_length_y - lip_inset, thickness])
-            cube([outer_arm_width + 0.02, lip_inset + 0.01, lip_height + 0.01]);
+        // Trim lip at arm tips so walls are shorter than base.
+        // The cut starts 0.01 before lip_inset: when lip_inset equals
+        // corner_radius, cutting exactly where the tip's arc begins leaves
+        // near-duplicate vertices that slicers have to repair.
+        translate([outer_arm_length_x - lip_inset - 0.01, -0.01, thickness])
+            cube([lip_inset + 0.02, outer_arm_width + 0.02, lip_height + 0.01]);
+        translate([-0.01, outer_arm_length_y - lip_inset - 0.01, thickness])
+            cube([outer_arm_width + 0.02, lip_inset + 0.02, lip_height + 0.01]);
 
         // Screw hole (all the way through)
         // screw_hole_x/y measured from the inner (concave) corner of the L
